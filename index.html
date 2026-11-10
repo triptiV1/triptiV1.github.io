@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripti Vishwakarma | tripti.pm</title>
+  <meta name="description" content="Tripti Vishwakarma — Founder of KarmaLabs (gotfaangd.ai · littletomatoes.ai), Senior AI PM (Cisco, AWS), MS in AI/ML 4.0 GPA, PhD candidate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0a0a0f;
+      --bg2:       #111118;
+      --bg3:       #1a1a24;
+      --border:    rgba(255,255,255,0.08);
+      --text:      #e8e8f0;
+      --muted:     #8888a8;
+      --accent:    #7c6cfc;
+      --accent2:   #a78bfa;
+      --accent3:   #38bdf8;
+      --green:     #34d399;
+      --card-glow: rgba(124,108,252,0.12);
+      --radius:    14px;
+      --font:      'Inter', system-ui, sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; }
+
+    /* ── Nav ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex; align-items: center;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .nav-logo {
+      font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent2), var(--accent3));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 0.875rem; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,108,252,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -150px; left: -150px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(124,108,252,0.12); border: 1px solid rgba(124,108,252,0.3);
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 0.8rem; color: var(--accent2); font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800; letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted); max-width: 620px;
+      margin-bottom: 36px; line-height: 1.7;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      padding: 12px 24px; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(124,108,252,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,108,252,0.5); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text);
+      padding: 12px 24px; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 32px; }
+    .stat { }
+    .stat-num { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; color: var(--accent2); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Section Headers ───────────────────────────────────────── */
+    .section-tag {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--accent2);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent2); }
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .section-desc { color: var(--muted); max-width: 560px; font-size: 1rem; margin-bottom: 56px; line-height: 1.7; }
+
+    /* ── About ─────────────────────────────────────────────────── */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+    .about-text p strong { color: var(--text); }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .tag {
+      background: rgba(124,108,252,0.1); border: 1px solid rgba(124,108,252,0.2);
+      color: var(--accent2); padding: 6px 14px; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500;
+    }
+    .about-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+    }
+    .about-card-title { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+    .edu-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .edu-degree { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+    .edu-school { color: var(--muted); font-size: 0.82rem; }
+    .edu-badge {
+      display: inline-block; background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.3); color: var(--green);
+      padding: 2px 10px; border-radius: 100px; font-size: 0.72rem;
+      font-weight: 600; margin-top: 6px;
+    }
+
+    /* ── Experience ────────────────────────────────────────────── */
+    #experience { }
+    .exp-list { display: flex; flex-direction: column; gap: 2px; }
+    .exp-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: rgba(124,108,252,0.4); }
+    .exp-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 28px 32px; gap: 20px; cursor: pointer;
+    }
+    .exp-company-row { display: flex; align-items: center; gap: 14px; }
+    .exp-logo {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--bg3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .exp-company { font-weight: 700; font-size: 1rem; }
+    .exp-role { color: var(--accent2); font-size: 0.85rem; font-weight: 500; margin-top: 3px; }
+    .exp-date { color: var(--muted); font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; font-family: var(--mono); }
+    .exp-body { padding: 0 32px 28px; border-top: 1px solid var(--border); }
+    .exp-body ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
+    .exp-body li { display: flex; gap: 10px; color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+    .exp-body li::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; font-size: 0.8rem; }
+    .exp-body li strong { color: var(--text); }
+    .exp-stack {
+      margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .stack-tag {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2);
+      color: var(--accent3); padding: 4px 10px; border-radius: 6px;
+      font-size: 0.75rem; font-family: var(--mono);
+    }
+
+    /* Founder card special */
+    .exp-card.founder {
+      border-color: rgba(124,108,252,0.3);
+      background: linear-gradient(135deg, rgba(124,108,252,0.06) 0%, var(--bg2) 100%);
+    }
+    .founder-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(124,108,252,0.15); border: 1px solid rgba(124,108,252,0.4);
+      color: var(--accent2); padding: 3px 10px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 600; margin-top: 6px;
+    }
+
+    /* ── Products ──────────────────────────────────────────────── */
+    #products { background: var(--bg2); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .product-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .product-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(124,108,252,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .product-icon { font-size: 2rem; margin-bottom: 16px; }
+    .product-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+    .product-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; margin-bottom: 20px; }
+    .product-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent2); font-size: 0.82rem; font-weight: 600;
+      transition: gap 0.2s;
+    }
+    .product-link:hover { gap: 10px; }
+    .product-metrics { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+    .p-metric { }
+    .p-metric-val { font-size: 1.3rem; font-weight: 800; color: var(--accent2); }
+    .p-metric-label { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── Projects ──────────────────────────────────────────────── */
+    #projects { }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .project-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: rgba(56,189,248,0.3); transform: translateY(-2px); }
+    .project-type { font-family: var(--mono); font-size: 0.72rem; color: var(--accent3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .project-name { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+    .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 16px; }
+    .project-metric { display: flex; align-items: center; gap: 8px; }
+    .metric-pill {
+      background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3);
+      color: var(--green); padding: 4px 10px; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+
+    /* ── Writing ───────────────────────────────────────────────── */
+    #writing { background: var(--bg2); }
+    .writing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .article-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .article-card:hover { border-color: rgba(124,108,252,0.3); }
+    .article-pub { font-family: var(--mono); font-size: 0.72rem; color: var(--accent2); margin-bottom: 10px; }
+    .article-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4; }
+    .article-link { color: var(--muted); font-size: 0.8rem; }
+    .article-link:hover { color: var(--accent2); }
+
+    /* ── Skills ────────────────────────────────────────────────── */
+    #skills { }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .skill-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .skill-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 16px; color: var(--accent2); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--muted); padding: 5px 12px; border-radius: 6px;
+      font-size: 0.78rem; font-family: var(--mono);
+    }
+
+    /* ── Contact ───────────────────────────────────────────────── */
+    #contact { background: var(--bg2); text-align: center; }
+    .contact-inner { max-width: 560px; margin: 0 auto; }
+    #contact h2 { margin-bottom: 16px; }
+    #contact .section-desc { margin: 0 auto 40px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg3); border: 1px solid var(--border);
+      padding: 12px 22px; border-radius: 10px;
+      font-size: 0.875rem; font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      text-align: center; color: var(--muted); font-size: 0.8rem;
+    }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      .exp-header { flex-direction: column; gap: 12px; }
+      .hero-stats { gap: 24px; }
+      section { padding: 72px 0; }
+    }
+
+    /* ── Scroll animations ─────────────────────────────────────── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ───────────────────────────────────────────────── -->
+<nav>
+  <div class="container">
+    <span class="nav-logo">Tripti Vishwakarma</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#products">Products</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ─────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container hero-inner">
+    <div class="hero-badge">
+      <span></span> Open to Senior AI PM &amp; Director roles
+    </div>
+    <h1>
+      <span class="gradient-text">Founder & AI PM</span><br/>
+      building what's next.
+    </h1>
+    <p class="hero-sub">
+      <strong>Tripti Vishwakarma</strong> — Senior Technical Product Manager with 14+ years scaling
+      enterprise AI platforms. Founded <strong>KarmaLabs</strong> (gotfaangd.ai &amp; littletomatoes.ai).
+      Previously AI PM at <strong>Cisco</strong> and TPM at <strong>AWS</strong>.
+      MS in AI/ML · PhD candidate in Data Science · Seattle, WA.
+    </p>
+    <div class="hero-actions">
+      <a href="https://www.linkedin.com/in/tripti-vishwakarma" target="_blank" class="btn-primary">
+        ↗ LinkedIn Profile
+      </a>
+      <a href="https://gotfaangd.ai" target="_blank" class="btn-secondary">
+        🚀 gotfaangd.ai
+      </a>
+      <a href="mailto:tripti.vishwakarma@gmail.com" class="btn-secondary">
+        ✉ Get in Touch
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">14+</div>
+        <div class="stat-label">Years in Tech</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">80K+</div>
+        <div class="stat-label">Platform Users Scaled</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$1.2M</div>
+        <div class="stat-label">AI Cost Savings Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8M+</div>
+        <div class="stat-label">Quarterly AI Interactions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.0</div>
+        <div class="stat-label">MS AI/ML GPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ─────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <div class="section-tag">About</div>
+        <h2>Builder. PM. Founder.</h2>
+        <p>I'm a <strong>Senior Technical AI Product Manager</strong> and founder who lives at the intersection of enterprise AI, product strategy, and real-world impact. I've spent 14+ years turning complex technical possibilities into products millions of people use.</p>
+        <p>At <strong>Cisco</strong>, I owned the AI PM roadmap for CIRCUIT AI — an enterprise agentic platform serving 80,000+ employees with 8M+ quarterly interactions — and productized Project CodeGuard, a security-first AI agent framework for developer IDEs.</p>
+        <p>As <strong>Founder of KarmaLabs LLC</strong>, I'm building gotfaangd.ai (AI-powered FAANG career prep) and littletomatoes.ai (cognitive development for kids ages 2–5). I know what it takes to get hired at the best companies — and I'm building the tools to help others do the same.</p>
+        <p>I write about <strong>AI Security</strong> for the <em>AI Security Chronicles</em> publication on Medium, covering red teaming, adversarial robustness, and responsible AI governance.</p>
+        <div class="about-tags">
+          <span class="tag">AI Product Strategy</span>
+          <span class="tag">RAG / LLM Systems</span>
+          <span class="tag">Agentic AI</span>
+          <span class="tag">Founder</span>
+          <span class="tag">AI Security</span>
+          <span class="tag">Enterprise Scale</span>
+          <span class="tag">MCP</span>
+          <span class="tag">DevSecOps</span>
+        </div>
+      </div>
+      <div class="about-card fade-up">
+        <div class="about-card-title">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">PhD in Data Science</div>
+          <div class="edu-school">Northcentral University</div>
+          <div class="edu-badge">Expected 2029 · In Progress</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">MS in Artificial Intelligence &amp; Machine Learning</div>
+          <div class="edu-school">Colorado State University</div>
+          <div class="edu-badge">4.0 GPA · 2025</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">MBA in Operations &amp; Systems</div>
+          <div class="edu-school">Symbiosis International University</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">MSc in Physics</div>
+          <div class="edu-school">Pt Ravishankar Shukla University</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">BSc in Computer Science</div>
+          <div class="edu-school">Pt Ravishankar Shukla University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Experience ─────────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-tag">Experience</div>
+    <h2>Career Timeline</h2>
+    <p class="section-desc">From software engineer to enterprise AI PM to founder — a journey of building at scale.</p>
+
+    <div class="exp-list fade-up">
+
+      <!-- KarmaLabs / Founder -->
+      <div class="exp-card founder">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🚀</div>
+            <div>
+              <div class="exp-company">KarmaLabs LLC</div>
+              <div class="exp-role">Founder &amp; CEO</div>
+              <div class="founder-badge">✦ Founder</div>
+            </div>
+          </div>
+          <div class="exp-date">2024 – Present · Seattle, WA</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li><strong>gotfaangd.ai</strong> — AI-powered career acceleration platform for FAANG interview prep: resume tailoring, story banks, behavioral drill coaching, and AI mock interviews.</li>
+            <li><strong>littletomatoes.ai</strong> — Cognitive development app for children ages 2–5, preparing them for HiCAP gifted program entry through play-based learning with 7 veggie characters.</li>
+            <li>Architected full-stack AI products end-to-end: product strategy, design, engineering (TypeScript, Python, LLM integrations), go-to-market, and growth.</li>
+          </ul>
+          <div class="exp-stack">
+            <span class="stack-tag">TypeScript</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">LangChain</span>
+            <span class="stack-tag">OpenAI API</span>
+            <span class="stack-tag">RAG</span>
+            <span class="stack-tag">Vercel</span>
+            <span class="stack-tag">Supabase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cisco -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🔵</div>
+            <div>
+              <div class="exp-company">Cisco</div>
+              <div class="exp-role">AI Product Manager</div>
+            </div>
+          </div>
+          <div class="exp-date">Jan 2023 – Aug 2026 · Seattle, WA</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li><strong>CIRCUIT AI Platform:</strong> Led product roadmap for Cisco's enterprise AI assistant, scaling to <strong>80K+ global employees</strong> and <strong>8M+ quarterly interactions</strong> across voice, email, and agent assist.</li>
+            <li><strong>Multi-LLM Routing Engine:</strong> Designed dynamic orchestration across GPT-4o, Claude 3.5, Gemini 1.5 Pro, and Llama 3 — optimizing latency, cost, and accuracy. Delivered <strong>$1.2M+ in annual compute savings</strong>.</li>
+            <li><strong>RAG Pipelines:</strong> Scaled production RAG from <strong>60% → 94% retrieval accuracy</strong> using Pinecone, pgvector, BM25 hybrid search, and Cohere re-ranking.</li>
+            <li><strong>Project CodeGuard:</strong> Productized an open-source, model-agnostic security agent framework with MCP-based rules — intercepting insecure code at the IDE and CI/CD level.</li>
+            <li><strong>Enterprise AI Enablement:</strong> Architected and delivered AI training for <strong>1,200+ global talent acquisition partners</strong>; built Train-the-Trainer framework with 40+ regional champions.</li>
+            <li><strong>Phenom AI Migration:</strong> Led Cisco's HR platform migration from Avature → Phenom + Workday, eliminating data silos and automating candidate matching pipelines for 1,200+ users.</li>
+          </ul>
+          <div class="exp-stack">
+            <span class="stack-tag">LangChain</span>
+            <span class="stack-tag">FAISS</span>
+            <span class="stack-tag">Pinecone</span>
+            <span class="stack-tag">Azure AI Foundry</span>
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">MCP</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">Kubernetes</span>
+            <span class="stack-tag">Productboard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWS -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🟡</div>
+            <div>
+              <div class="exp-company">Amazon Web Services (AWS)</div>
+              <div class="exp-role">Technical Product Manager</div>
+            </div>
+          </div>
+          <div class="exp-date">May 2019 – Dec 2022 · Seattle, WA</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Orchestrated cross-functional platform programs in the <strong>Utility Computing organization</strong>, defining system requirements that reduced operational friction across cloud infrastructure.</li>
+            <li>Owned large-scale internal system migration strategy — data mapping schemas, validation logic, and automated fallback mechanisms across legacy and modern targets.</li>
+            <li>Built automated duplicate data detection scripts (SQL + API payloads), eliminating hundreds of manual review hours and boosting data hygiene.</li>
+            <li>Architected real-time executive dashboards using <strong>AWS QuickSight</strong> tracking KPIs and infrastructure delivery bottlenecks for VP-level leadership.</li>
+          </ul>
+          <div class="exp-stack">
+            <span class="stack-tag">AWS QuickSight</span>
+            <span class="stack-tag">SQL</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">REST APIs</span>
+            <span class="stack-tag">Confluence</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infosys -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🟣</div>
+            <div>
+              <div class="exp-company">Infosys (for Microsoft)</div>
+              <div class="exp-role">Technical Product Manager</div>
+            </div>
+          </div>
+          <div class="exp-date">Aug 2018 – Apr 2019 · Redmond, WA</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Designed compensation logic engines and interactive dashboards for real-time visibility into quota attainment and incentive metrics for corporate teams.</li>
+            <li>Managed enterprise deployment of Kenexa (IBM), optimizing backend workflows and APIs for high-volume technical staffing.</li>
+            <li>Executed A/B testing on UI workflow variations, increasing system adoption by reducing procedural drop-off.</li>
+          </ul>
+          <div class="exp-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">SQL</span>
+            <span class="stack-tag">Taleo</span>
+            <span class="stack-tag">PeopleSoft</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earlier -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🌏</div>
+            <div>
+              <div class="exp-company">GoBhaarati &amp; TechDemocracy</div>
+              <div class="exp-role">Technical Product Manager</div>
+            </div>
+          </div>
+          <div class="exp-date">2012 – 2017 · India</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Owned full lifecycle product roadmaps for global HR automation tools leveraging PeopleSoft and Taleo — including bespoke localization engines for international tax and visa logic.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Products ───────────────────────────────────────────────────── -->
+<section id="products">
+  <div class="container">
+    <div class="section-tag">Products</div>
+    <h2>What I've Built</h2>
+    <p class="section-desc">As founder of KarmaLabs LLC, I build AI-powered products that solve real career and education challenges.</p>
+    <div class="products-grid fade-up">
+
+      <div class="product-card">
+        <div class="product-icon">🎯</div>
+        <div class="product-name">gotfaangd.ai</div>
+        <div class="product-metrics">
+          <div class="p-metric"><div class="p-metric-val">AI-First</div><div class="p-metric-label">Career Prep Platform</div></div>
+        </div>
+        <div class="product-desc">
+          AI-powered FAANG career acceleration platform. Tailors resumes for specific roles, builds personalized story banks, runs behavioral interview drills, and coaches candidates through mock AI interviews — the same system I used to understand top-tier hiring.
+        </div>
+        <a href="https://gotfaangd.ai" target="_blank" class="product-link">Visit gotfaangd.ai →</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon">🍅</div>
+        <div class="product-name">littletomatoes.ai</div>
+        <div class="product-metrics">
+          <div class="p-metric"><div class="p-metric-val">Ages 2–5</div><div class="p-metric-label">HiCAP Prep App</div></div>
+        </div>
+        <div class="product-desc">
+          AI-powered cognitive development app that prepares young children for HiCAP gifted program entry through play-based learning. Features 7 veggie characters, adaptive curriculum, and parent dashboards tracking development milestones.
+        </div>
+        <a href="https://github.com/triptiV1/little-tomatoes" target="_blank" class="product-link">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ───────────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-tag">AI Projects</div>
+    <h2>Technical Work</h2>
+    <p class="section-desc">Production-grade AI systems built with rigorous engineering — proving PM technical depth.</p>
+    <div class="projects-grid fade-up">
+
+      <div class="project-card">
+        <div class="project-type">RAG · Cybersecurity · LLM</div>
+        <div class="project-name">RAG Security Chatbot</div>
+        <div class="project-desc">Production-ready RAG system for security incident analysis — 4.1M+ records, MITRE ATT&amp;CK mapping, Gemini 2.0 Flash + FAISS vector search.</div>
+        <div class="project-metric">
+          <span class="metric-pill">40% faster triage</span>
+          <span class="metric-pill">0.923 avg similarity</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">NLP · Transformer · Multi-Domain</div>
+        <div class="project-name">Advanced NLP System</div>
+        <div class="project-desc">85M-parameter 6-layer transformer trained on 220K+ conversations across 4 large-scale datasets. 92% intent classification accuracy.</div>
+        <div class="project-metric">
+          <span class="metric-pill">92% intent accuracy</span>
+          <span class="metric-pill">85M params</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Deep Learning · Chemistry · Multi-Task</div>
+        <div class="project-name">Toxicology Predictor</div>
+        <div class="project-desc">Multi-task deep learning for chemical toxicity prediction across 12 assays using DeepChem — systematic hyperparameter search across 648 combinations.</div>
+        <div class="project-metric">
+          <span class="metric-pill">76.1% accuracy</span>
+          <span class="metric-pill">12 assays</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">NLP · Data Engineering</div>
+        <div class="project-name">Text Data Augmentation Engine</div>
+        <div class="project-desc">Sophisticated augmentation system with 5 complementary techniques — 270% dataset expansion with ~85% semantic preservation.</div>
+        <div class="project-metric">
+          <span class="metric-pill">270% dataset expansion</span>
+          <span class="metric-pill">100% label consistency</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">RAG · Optimization</div>
+        <div class="project-name">NLP Retrieval Optimization</div>
+        <div class="project-desc">Optimized enterprise RAG retrieval accuracy from 60% to 92% using embedding fine-tuning, custom tokenization, and model quantization.</div>
+        <div class="project-metric">
+          <span class="metric-pill">60% → 92% accuracy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Computer Vision · Manufacturing</div>
+        <div class="project-name">Automated Visual Inspection</div>
+        <div class="project-desc">Real-time image preprocessing pipelines for high-speed manufacturing QA — 30% reduction in inference latency for production reliability.</div>
+        <div class="project-metric">
+          <span class="metric-pill">30% latency reduction</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Writing ────────────────────────────────────────────────────── -->
+<section id="writing">
+  <div class="container">
+    <div class="section-tag">Writing</div>
+    <h2>Thought Leadership</h2>
+    <p class="section-desc">Writing about AI security, red teaming, and the future of intelligent systems for practitioners and leaders.</p>
+    <div class="writing-grid fade-up">
+      <div class="article-card">
+        <div class="article-pub">AI Security Chronicles · Medium</div>
+        <div class="article-title">AI Security & Red Teaming in Enterprise Systems</div>
+        <a href="https://medium.com/@tripti.vishwakarma" target="_blank" class="article-link">Read on Medium →</a>
+      </div>
+      <div class="article-card">
+        <div class="article-pub">Blockchain · Medium</div>
+        <div class="article-title">NFT Marketplaces & ByteBlock: The Future of Digital Ownership</div>
+        <a href="https://medium.com/@tripti.vishwakarma" target="_blank" class="article-link">Read on Medium →</a>
+      </div>
+      <div class="article-card">
+        <div class="article-pub">AI Security Chronicles · Medium</div>
+        <div class="article-title">Adversarial Robustness & OWASP LLM Top 10 in Production</div>
+        <a href="https://medium.com/@tripti.vishwakarma" target="_blank" class="article-link">Read on Medium →</a>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:36px;">
+      <a href="https://medium.com/@tripti.vishwakarma" target="_blank" class="btn-secondary">View All Articles on Medium →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ─────────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-tag">Skills</div>
+    <h2>Technical Toolkit</h2>
+    <p class="section-desc">A rare combination of PM strategy, AI/ML depth, and hands-on engineering.</p>
+    <div class="skills-grid fade-up">
+      <div class="skill-card">
+        <div class="skill-title">🤖 AI Product & Agents</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GenAI / LLMs</span>
+          <span class="skill-tag">RAG Architectures</span>
+          <span class="skill-tag">Agentic AI</span>
+          <span class="skill-tag">Multi-LLM Routing</span>
+          <span class="skill-tag">MCP</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LlamaIndex</span>
+          <span class="skill-tag">Fine-Tuning (LoRA)</span>
+          <span class="skill-tag">RAGAS</span>
+          <span class="skill-tag">FastAPI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">📋 Product Leadership</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PRDs</span>
+          <span class="skill-tag">Multi-Year Roadmaps</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">KPI Definition</span>
+          <span class="skill-tag">UAT</span>
+          <span class="skill-tag">Canary Releases</span>
+          <span class="skill-tag">Agile / Scrum</span>
+          <span class="skill-tag">Productboard</span>
+          <span class="skill-tag">Jira PD</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">🛡️ AI Safety & Governance</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Red Teaming</span>
+          <span class="skill-tag">OWASP LLM Top 10</span>
+          <span class="skill-tag">Responsible AI</span>
+          <span class="skill-tag">Adversarial Robustness</span>
+          <span class="skill-tag">Confidence Scoring</span>
+          <span class="skill-tag">SBOM / SCA</span>
+          <span class="skill-tag">DevSecOps</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">☁️ Cloud & Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS SageMaker</span>
+          <span class="skill-tag">Azure AI Foundry</span>
+          <span class="skill-tag">GCP / Vertex AI</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ────────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner fade-up">
+      <div class="section-tag" style="justify-content:center;">Contact</div>
+      <h2>Let's Connect</h2>
+      <p class="section-desc">Open to Senior AI PM, Director of Product, and strategic advisory conversations. Always happy to talk AI, product, and startups.</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/tripti-vishwakarma" target="_blank" class="contact-link">💼 LinkedIn</a>
+        <a href="https://medium.com/@tripti.vishwakarma" target="_blank" class="contact-link">✍️ Medium</a>
+        <a href="https://github.com/triptiV1" target="_blank" class="contact-link">🐙 GitHub</a>
+        <a href="https://gotfaangd.ai" target="_blank" class="contact-link">🚀 gotfaangd.ai</a>
+        <a href="mailto:tripti.vishwakarma@gmail.com" class="contact-link">✉️ Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <p>© 2026 Tripti Vishwakarma · Senior AI PM &amp; Founder · Seattle, WA · Built with intention.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up animations
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
